@@ -33,7 +33,7 @@ I focused on **real-world usage over building a fancy UI/UX screen**. Instead of
 - **Archive, CSV export & Audit Timeline:** **Start New Week** moves finished items to **Archive** (keeping duplicate hashes saved if an old invoice comes back or a dispute happens later), **Export CSV** gives a weekly record for disputes, and every action is logged in a timestamped timeline.
 
 **How to run:**
-1. Open `index.html` in any browser (or visit the live GitHub Pages link: `<paste link>`).
+1. Open `index.html` in any browser (or visit the live GitHub Pages link: `<[https://sirisha-mudari.github.io/invoice-check/](https://sirisha-mudari.github.io/invoice-check/)>`).
 2. Click **`Load 6 Sample Invoices`** to explore, or drag and drop your own PDF/PNG/JPG files.
 
 ## How I checked it works
