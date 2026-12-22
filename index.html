@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
+  <meta name="description" content="InvoiceCheck — City Council AP Triage">
+  <title>InvoiceCheck — City Council AP Triage</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">IC</span>
+      <div>
+        <p class="eyebrow">CITY COUNCIL · ACCOUNTS PAYABLE</p>
+        <h1>InvoiceCheck <span class="title-divider">—</span> City Council AP Triage</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <fieldset class="upload-mode">
+        <legend class="sr-only">Upload mode</legend>
+        <input type="radio" name="upload-mode" id="mode-single" checked>
+        <label for="mode-single">Single Upload</label>
+        <input type="radio" name="upload-mode" id="mode-batch">
+        <label for="mode-batch">Batch Upload</label>
+      </fieldset>
+      <button class="button button-secondary" type="button">Load 6 Sample Invoices</button>
+      <button class="button button-secondary" type="button">Export Weekly Summary (CSV)</button>
+      <button class="button button-secondary" type="button">Start New Week</button>
+      <button class="button button-alert" type="button" data-open-call-modal>
+        <span aria-hidden="true">☎</span> Call Fraud / AP Lead
+      </button>
+    </div>
+  </header>
+  <main class="page-shell">
+    <section class="week-summary" aria-label="Current week summary">
+      <div>
+        <p class="eyebrow">WEEKLY PAYMENT RUN</p>
+        <h2>Invoice triage</h2>
+      </div>
+      <div class="summary-meta">
+        <span class="week-date"><span class="status-dot" aria-hidden="true"></span> Week of 14–18 October 2024</span>
+        <span class="summary-divider" aria-hidden="true"></span>
+        <span><strong>6</strong> invoices in queue</span>
+        <span class="summary-divider" aria-hidden="true"></span>
+        <span><strong>$18,426.50</strong> total value</span>
+      </div>
+    </section>
+    <section class="filter-section" aria-labelledby="filter-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WORK QUEUE</p>
+          <h2 id="filter-heading">Filter invoices</h2>
+        </div>
+        <span class="updated-label"><span class="live-dot" aria-hidden="true"></span> Counts update with queue</span>
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filter invoices by status">
+        <button class="filter-pill is-active" type="button" aria-pressed="true">All <span class="count">6</span></button>
+        <button class="filter-pill" type="button" aria-pressed="false">Needs Human Look <span class="count count-amber">2</span></button>
+        <button class="filter-pill" type="button" aria-pressed="false">AI Checked — Safe <span class="count count-green">2</span></button>
+        <button class="filter-pill" type="button" aria-pressed="false">Approved by Human <span class="count">1</span></button>
+        <button class="filter-pill" type="button" aria-pressed="false">On Hold / Escalated <span class="count count-red">1</span></button>
+        <button class="filter-pill" type="button" aria-pressed="false">Paid / Closed <span class="count">0</span></button>
+        <button class="filter-pill" type="button" aria-pressed="false">Archive <span class="count">0</span></button>
+      </div>
+    </section>
+    <section class="upload-section" aria-labelledby="upload-heading">
+      <div class="upload-copy">
+        <span class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div>
+          <h2 id="upload-heading">Add invoices to this week</h2>
+          <p>Drop files here or <label class="file-picker" for="invoice-files">browse files</label></p>
+        </div>
+      </div>
+      <div class="upload-help">
+        <span class="file-type">PDF</span><span class="file-type">PNG</span><span class="file-type">JPG</span>
+        <span>Up to 20 MB per file</span>
+      </div>
+      <input class="sr-only" type="file" id="invoice-files" name="invoice-files" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" multiple>
+    </section>
+    <section class="queue-section" aria-labelledby="queue-heading">
+      <div class="section-heading queue-heading">
+        <div>
+          <p class="eyebrow">INVOICE REGISTER</p>
+          <h2 id="queue-heading">Triage queue <span class="heading-count">6</span></h2>
+        </div>
+        <button class="button button-approve-all" type="button" data-safe-action hidden>
+          <span aria-hidden="true">✓</span> Approve All Safe
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th scope="col">Status</th>
+              <th scope="col">Vendor</th>
+              <th scope="col">Invoice #</th>
+              <th scope="col">Date</th>
+              <th scope="col" class="numeric">Total</th>
+              <th scope="col">Short Flag Reason</th>
+              <th scope="col">Quick Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr tabindex="0" data-invoice-row>
+              <td><span class="badge badge-amber"><span class="badge-dot"></span> Human look</span></td>
+              <td><span class="vendor-name">Northstar Office Supply</span><span class="cell-subtext">Office supplies</span></td>
+              <td class="mono">INV-48291</td>
+              <td>Oct 14, 2024</td>
+              <td class="numeric amount">$1,284.50</td>
+              <td><span class="flag-indicator flag-amber"></span> Bank details changed</td>
+              <td><button class="quick-link" type="button">Review <span aria-hidden="true">→</span></button></td>
+            </tr>
+            <tr tabindex="0" data-invoice-row>
+              <td><span class="badge badge-green"><span class="badge-dot"></span> AI checked · safe</span></td>
+              <td><span class="vendor-name">Greenline Waste Services</span><span class="cell-subtext">Waste management</span></td>
+              <td class="mono">GW-10938</td>
+              <td>Oct 14, 2024</td>
+              <td class="numeric amount">$3,420.00</td>
+              <td><span class="flag-indicator flag-green"></span> No issues detected</td>
+              <td><button class="quick-link" type="button">Review <span aria-hidden="true">→</span></button></td>
+            </tr>
+            <tr tabindex="0" data-invoice-row>
+              <td><span class="badge badge-amber"><span class="badge-dot"></span> Human look</span></td>
+              <td><span class="vendor-name">Metro Fleet Repair</span><span class="cell-subtext">Fleet maintenance</span></td>
+              <td class="mono">MFR-77802</td>
+              <td>Oct 13, 2024</td>
+              <td class="numeric amount">$6,875.00</td>
+              <td><span class="flag-indicator flag-amber"></span> Possible duplicate invoice</td>
+              <td><button class="quick-link" type="button">Review <span aria-hidden="true">→</span></button></td>
+            </tr>
+            <tr tabindex="0" data-invoice-row>
+              <td><span class="badge badge-green"><span class="badge-dot"></span> AI checked · safe</span></td>
+              <td><span class="vendor-name">Civic Water &amp; Power</span><span class="cell-subtext">Utilities</span></td>
+              <td class="mono">CWP-24091</td>
+              <td>Oct 12, 2024</td>
+              <td class="numeric amount">$2,107.00</td>
+              <td><span class="flag-indicator flag-green"></span> No issues detected</td>
+              <td><button class="quick-link" type="button">Review <span aria-hidden="true">→</span></button></td>
+            </tr>
+            <tr tabindex="0" data-invoice-row>
+              <td><span class="badge badge-blue"><span class="badge-dot"></span> Approved</span></td>
+              <td><span class="vendor-name">Pine &amp; Alder Landscaping</span><span class="cell-subtext">Parks &amp; grounds</span></td>
+              <td class="mono">PA-61145</td>
+              <td>Oct 11, 2024</td>
+              <td class="numeric amount">$2,940.00</td>
+              <td><span class="flag-indicator flag-blue"></span> Approved by AP clerk</td>
+              <td><button class="quick-link" type="button">Review <span aria-hidden="true">→</span></button></td>
+            </tr>
+            <tr tabindex="0" data-invoice-row>
+              <td><span class="badge badge-red"><span class="badge-dot"></span> Escalated</span></td>
+              <td><span class="vendor-name">Summit Safety Equipment</span><span class="cell-subtext">Public safety</span></td>
+              <td class="mono">SSE-93017</td>
+              <td>Oct 10, 2024</td>
+              <td class="numeric amount">$1,800.00</td>
+              <td><span class="flag-indicator flag-red"></span> Vendor payment details mismatch</td>
+              <td><button class="quick-link" type="button">Review <span aria-hidden="true">→</span></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-footnote">Showing 6 invoices <span aria-hidden="true">·</span> Sorted by newest first</p>
+    </section>
+    <section class="review-panel" aria-labelledby="review-heading" hidden>
+      <div class="review-header">
+        <div>
+          <p class="eyebrow">INVOICE REVIEW</p>
+          <h2 id="review-heading">Northstar Office Supply <span class="review-invoice-number">INV-48291</span></h2>
+        </div>
+        <button class="icon-button" type="button" aria-label="Close invoice review" data-close-review>×</button>
+      </div>
+      <div class="review-body">
+        <div class="document-column">
+          <div class="preview-toolbar">
+            <span><span class="preview-file-icon">PDF</span> northstar_INV-48291.pdf</span>
+            <button type="button" class="text-button">Open original ↗</button>
+          </div>
+          <div class="document-preview" aria-label="Mock invoice document preview">
+            <div class="mock-paper">
+              <div class="mock-doc-top">
+                <div>
+                  <span class="mock-logo">NORTHSTAR</span>
+                  <span class="mock-caption">OFFICE SUPPLY CO.</span>
+                </div>
+                <div class="mock-invoice-label">INVOICE <strong>INV-48291</strong></div>
+              </div>
+              <div class="mock-rule"></div>
+              <div class="mock-address-grid">
+                <div><span class="mock-label">BILL TO</span><strong>City Council</strong><span>Accounts Payable</span><span>100 Civic Plaza</span></div>
+                <div><span class="mock-label">INVOICE DATE</span><strong>October 14, 2024</strong><span class="mock-label mock-space">DUE DATE</span><strong>November 13, 2024</strong></div>
+              </div>
+              <div class="mock-line"></div>
+              <div class="mock-table-head"><span>DESCRIPTION</span><span>QTY</span><span>UNIT PRICE</span><span>AMOUNT</span></div>
+              <div class="mock-line"></div>
+              <div class="mock-item"><span>Printer paper, case (8.5 × 11)</span><span>25</span><span>$32.00</span><span>$800.00</span></div>
+              <div class="mock-item"><span>Toner cartridge, black</span><span>3</span><span>$128.00</span><span>$384.00</span></div>
+              <div class="mock-totals"><span>Subtotal</span><strong>$1,184.00</strong><span>Tax</span><strong>$100.50</strong><span>Total due</span><strong class="mock-total">$1,284.50</strong></div>
+              <div class="mock-thankyou">Thank you for your business.</div>
+            </div>
+          </div>
+          <p class="preview-caption">Sample document preview · Verify details against the original file</p>
+        </div>
+        <div class="details-column">
+          <div class="verdict-banner verdict-safe" hidden>
+            <span class="verdict-icon" aria-hidden="true">✓</span>
+            <div><strong>Safe to Approve</strong><span>Automated checks found no issues.</span></div>
+          </div>
+          <div class="verdict-banner verdict-warning">
+            <span class="verdict-icon" aria-hidden="true">!</span>
+            <div><strong>Needs a Human Look</strong><span>Review the flagged details before taking action.</span></div>
+          </div>
+          <p class="review-notice">Checks run on the fields shown below—review against the original scan before approving so a bad scan doesn't cause a silent mistake.</p>
+          <form class="invoice-fields">
+            <div class="field-grid">
+              <label class="field field-wide">Vendor Name<input type="text" value="Northstar Office Supply"></label>
+              <label class="field">Invoice #<input type="text" value="INV-48291"></label>
+              <label class="field">Invoice Date<input type="text" value="10/14/2024"></label>
+              <label class="field">Due Date<input type="text" value="11/13/2024"></label>
+              <label class="field">PO #<input type="text" value="PO-2024-1837"></label>
+              <label class="field field-wide">Bank Account<input type="text" value="•••• •••• •••• 1842" autocomplete="off"></label>
+            </div>
+            <div class="subsection-title">
+              <h3>Line Items</h3>
+              <button class="text-button" type="button">＋ Add Row</button>
+            </div>
+            <div class="line-items-wrap">
+              <table class="line-items-table">
+                <thead><tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Line Total</th></tr></thead>
+                <tbody>
+                  <tr><td><input aria-label="Description" value="Printer paper, case"></td><td><input aria-label="Quantity" value="25"></td><td><input aria-label="Unit price" value="$32.00"></td><td><input aria-label="Line total" value="$800.00"></td></tr>
+                  <tr><td><input aria-label="Description" value="Toner cartridge, black"></td><td><input aria-label="Quantity" value="3"></td><td><input aria-label="Unit price" value="$128.00"></td><td><input aria-label="Line total" value="$384.00"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="amount-fields">
+              <label class="field">Subtotal<input type="text" value="$1,184.00"></label>
+              <label class="field">Tax<input type="text" value="$100.50"></label>
+              <label class="field total-field">Total<input type="text" value="$1,284.50"></label>
+            </div>
+          </form>
+          <section class="flags-section" aria-labelledby="flags-heading">
+            <div class="subsection-title"><h3 id="flags-heading">Flags &amp; checks</h3><span class="flag-count">1 flag</span></div>
+            <div class="flag-card">
+              <span class="flag-card-icon" aria-hidden="true">!</span>
+              <div class="flag-card-content">
+                <strong>Bank details changed</strong>
+                <p>Account details differ from the last approved invoice.</p>
+                <label class="resolution-check"><input type="checkbox"> I verified the change with a trusted contact</label>
+                <label class="resolution-check"><input type="checkbox"> I confirmed this account through a known number</label>
+              </div>
+            </div>
+            <div class="duplicate-card">
+              <div class="duplicate-heading"><span>Duplicate comparison</span><span class="duplicate-placeholder">PLACEHOLDER</span></div>
+              <p>Similar invoice found <strong>INV-48217</strong> · Oct 02, 2024 · $1,284.50</p>
+              <div class="comparison-row"><span>Vendor</span><strong>Northstar Office Supply</strong><span>Amount</span><strong>$1,284.50</strong></div>
+            </div>
+          </section>
+          <div class="review-actions">
+            <button class="button button-primary" type="button">Approve (Human)</button>
+            <button class="button button-secondary" type="button">Put On Hold / Escalate</button>
+            <button class="button button-secondary" type="button">Mark Paid / Closed</button>
+            <button class="button button-text-action" type="button">Copy Escalation Note (Internal Team)</button>
+            <button class="button button-text-action" type="button">Copy Correction Request (Supplier)</button>
+            <button class="button button-alert button-call-action" type="button" data-open-call-modal>☎ &nbsp;Call Fraud / AP Lead</button>
+          </div>
+          <section class="timeline-section" aria-labelledby="timeline-heading">
+            <h3 id="timeline-heading">Activity</h3>
+            <ol class="timeline">
+              <li><span class="timeline-dot timeline-dot-green"></span><div><strong>Invoice received</strong><span>Oct 14, 2024 · 9:42 AM</span></div></li>
+              <li><span class="timeline-dot timeline-dot-amber"></span><div><strong>Automated checks complete</strong><span>Oct 14, 2024 · 9:43 AM · 1 flag found</span></div></li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="modal-backdrop" role="presentation" hidden>
+    <section class="call-modal" role="dialog" aria-modal="true" aria-labelledby="call-modal-heading">
+      <div class="modal-heading">
+        <span class="modal-phone-icon" aria-hidden="true">☎</span>
+        <button class="icon-button" type="button" aria-label="Close call dialog" data-close-call-modal>×</button>
+      </div>
+      <p class="eyebrow">INTERNAL CONTACT</p>
+      <h2 id="call-modal-heading">Call Fraud / AP Lead</h2>
+      <p class="modal-intro">Have a question about this invoice? Contact the AP lead before approving or changing payment details.</p>
+      <div class="contact-card">
+        <span class="contact-avatar" aria-hidden="true">AP</span>
+        <div><strong>Fraud / AP Lead</strong><span>Ext. 4120 • +1 (555) 010-4120 — Placeholder</span></div>
+      </div>
+      <div class="selected-invoice">
+        <h3>Selected invoice</h3>
+        <dl>
+          <div><dt>Vendor</dt><dd>Northstar Office Supply</dd></div>
+          <div><dt>Invoice #</dt><dd>INV-48291</dd></div>
+          <div><dt>Total</dt><dd>$1,284.50</dd></div>
+          <div><dt>Flag Reason</dt><dd><span class="inline-flag">Bank details changed</span></dd></div>
+        </dl>
+      </div>
+      <button class="button button-primary log-call-button" type="button">Log Call</button>
+      <p class="modal-footnote">Logging records the call in this invoice's activity timeline.</p>
+    </section>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
